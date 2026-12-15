@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" prefWidth="480" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gimnasio.controller.SocioFormController" styleClass="raiz">
+    <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+    <Label fx:id="lblTitulo" text="Nuevo socio" styleClass="titulo"/>
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="12345678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Apellido" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtApellido" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Correo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail" promptText="nombre@correo.cl" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Teléfono" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefono" promptText="+56912345678" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Inscripción" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpFecha" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label text="Membresía" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        <Label text="Entrenador" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEntrenador" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+        <CheckBox fx:id="chkActivo" text="Socio activo" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+    </GridPane>
+    <Label fx:id="lblCuota" styleClass="resumen"/>
+    <Label fx:id="lblError" styleClass="error" wrapText="true"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar"/>
+        <Button text="Guardar" onAction="#onGuardar" styleClass="primario" defaultButton="true"/>
+    </HBox>
+</VBox>
